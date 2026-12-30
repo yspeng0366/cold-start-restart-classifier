@@ -1,0 +1,13 @@
+# Example only: every value below is illustrative, not a real deployment.
+# The classifier is a pure function; this file documents the evidence
+# shape a caller would assemble before asking for a verdict.
+evidence:
+  boot_id_changed: true        # example: boot identity differs from previous episode
+  services_restarted: 5        # example count
+  services_total: 5            # example count
+  health_converged: true       # example: all health checks pass again
+  crash_exit_codes: []         # example: non-zero exit codes seen in the window
+  window_minutes: 15           # example observation window
+  reported_as: crash_loop      # example: cold_start | crash_loop | unknown
+# Cold start (example): boot changed + at least half restarted + converged.
+# Crash loop (example): same boot + 3 or more crash exits + minority restarted.
